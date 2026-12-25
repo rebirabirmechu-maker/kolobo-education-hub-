@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="om">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#040814" />
+    <title>Kolobo Education Hub</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/views.css" />
+  </head>
+  <body>
+    <div class="neon-orb orb-top" aria-hidden="true"></div>
+    <div class="neon-orb orb-bottom" aria-hidden="true"></div>
+
+    <div id="app" class="app-root">
+      <!-- Auth Gate -->
+      <section id="auth-view" class="auth-shell active" aria-label="Authentication">
+        <div class="glass-3d auth-card">
+          <div class="brand-chip">KOLOBO • GRADE 9</div>
+          <h1 class="auth-title" data-i18n="appName">Kolobo Education Hub</h1>
+          <p class="auth-subtitle" data-i18n="authSubtitle">
+            Mana Barumsaa Special Kolobo — Android Digital Hub
+          </p>
+
+          <form id="auth-form" class="stack-gap">
+            <label class="field">
+              <span data-i18n="studentNameLabel">Student Name</span>
+              <input id="auth-name" type="text" value="Rebira Birmechu" required />
+            </label>
+            <label class="field">
+              <span data-i18n="passcodeLabel">Passcode (4+ digits)</span>
+              <input id="auth-pin" type="password" inputmode="numeric" minlength="4" placeholder="••••" required />
+            </label>
+            <button type="submit" class="btn-neon" data-i18n="enterHub">Enter Hub</button>
+          </form>
+
+          <div class="lang-row">
+            <button type="button" class="chip-btn" data-lang="om">Afaan Oromoo</button>
+            <button type="button" class="chip-btn" data-lang="en">English</button>
+            <button type="button" class="chip-btn" data-lang="am">አማርኛ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Authenticated Shell -->
+      <div id="main-shell" class="main-shell hidden">
+        <header class="glass-3d topbar">
+          <div class="identity">
+            <div class="avatar-neon">RB</div>
+            <div>
+              <div class="eyebrow" data-i18n="schoolName">Mana Barumsaa Special Kolobo</div>
+              <h2 id="header-greeting">Baga nagaan dhufte, Rebira</h2>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button id="cycle-lang-btn" type="button" class="icon-pill">OM</button>
+            <button id="lock-btn" type="button" class="icon-pill" title="Lock">🔒</button>
+          </div>
+        </header>
+
+        <main id="route-outlet" class="route-outlet"></main>
+
+        <nav class="glass-3d bottom-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-btn active" data-route="dashboard">
+            <span>🏠</span>
+            <small data-i18n="navHome">Home</small>
+          </button>
+          <button type="button" class="nav-btn" data-route="library">
+            <span>📚</span>
+            <small data-i18n="navBooks">Books</small>
+          </button>
+          <button type="button" class="nav-btn" data-route="ai-tutor">
+            <span>🤖</span>
+            <small data-i18n="navAI">AI Tutor</small>
+          </button>
+          <button type="button" class="nav-btn" data-route="results">
+            <span>📊</span>
+            <small data-i18n="navResults">Results</small>
+          </button>
+          <button type="button" class="nav-btn" data-route="profile">
+            <span>👤</span>
+            <small data-i18n="navProfile">Profile</small>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <script type="module" src="./core/router.js"></script>
+  </body>
+</html>
