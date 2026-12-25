@@ -1,5 +1,8 @@
-import { applyTranslations, getLang, nextLang, setLang } from './i18n.js';
+ import { applyTranslations, getLang, nextLang, setLang } from './i18n.js';
 import { dbPut } from '../services/db.service.js';
+import { renderLibrary } from '../features/library.js';
+import { renderAiTutor } from '../features/ai-tutor.js';
+import { renderResults } from '../features/exams.js';
 
 const authView = document.getElementById('auth-view');
 const mainShell = document.getElementById('main-shell');
@@ -13,48 +16,35 @@ const lockBtn = document.getElementById('lock-btn');
 
 let activeUser = JSON.parse(localStorage.getItem('kolobo_session') || 'null');
 
-const ROUTE_TEMPLATES = {
-  dashboard: () => `
+function renderRoute(route = 'dashboard') {
+  navButtons.forEach((b) => b.classList.toggle('active', b.dataset.route === route));
+
+  if (route === 'library') return renderLibrary(outlet);
+  if (route === 'ai-tutor') return renderAiTutor(outlet);
+  if (route === 'results') return renderResults(outlet);
+
+  if (route === 'profile') {
+    outlet.innerHTML = `
+      <section class="glass-3d card-pad">
+        <div class="brand-chip">STUDENT PROFILE</div>
+        <h3>👤 ${activeUser?.name || 'Rebira Birmechu'}</h3>
+        <p class="muted mt-12">Mana Barumsaa Special Kolobo • Grade 9</p>
+      </section>
+    `;
+    return;
+  }
+
+  outlet.innerHTML = `
     <section class="glass-3d card-pad hero-neon">
       <div class="brand-chip">GRADE 9 • ACTIVE</div>
       <h3>Kolobo Education Hub</h3>
-      <p class="muted">Offline-first textbooks, exams, notes & AI tutor ready.</p>
+      <p class="muted mt-12">Offline-first textbooks, exams, notes & AI tutor ready.</p>
       <div class="grid-2 mt-12">
         <div class="glass-mini"><strong>Math</strong><span>Unit 2: Number System</span></div>
         <div class="glass-mini"><strong>Biology</strong><span>Ch. 2: Kingdom Plantae</span></div>
       </div>
     </section>
-  `,
-  library: () => `
-    <section class="glass-3d card-pad">
-      <h3>📚 Grade 9 Library</h3>
-      <p class="muted">Textbooks & PDF Reader module ready to connect.</p>
-    </section>
-  `,
-  'ai-tutor': () => `
-    <section class="glass-3d card-pad">
-      <h3>🤖 Gemini AI Tutor</h3>
-      <p class="muted">Online proxy + offline Grade 9 textbook fallback.</p>
-    </section>
-  `,
-  results: () => `
-    <section class="glass-3d card-pad">
-      <h3>📊 Exams & Results</h3>
-      <p class="muted">Track quiz scores, accuracy, and midterm readiness.</p>
-    </section>
-  `,
-  profile: () => `
-    <section class="glass-3d card-pad">
-      <h3>👤 Student Profile</h3>
-      <p><strong>${activeUser?.name || 'Rebira Birmechu'}</strong></p>
-      <p class="muted">Mana Barumsaa Special Kolobo • Grade 9</p>
-    </section>
-  `
-};
-
-function renderRoute(route = 'dashboard') {
-  navButtons.forEach((b) => b.classList.toggle('active', b.dataset.route === route));
-  outlet.innerHTML = (ROUTE_TEMPLATES[route] || ROUTE_TEMPLATES.dashboard)();
+  `;
 }
 
 function enterApp() {
