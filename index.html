@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kolobo Education Hub</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar glass">
+      <div class="user-greeting">
+        <div class="avatar-3d">RB</div>
+        <div>
+          <p class="eyebrow">Mana Barumsaa Special Kolobo</p>
+          <h1 id="welcome-title">Baga nagaan dhufte, Rebira</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="lang-btn" title="Afaan Jijjiiri">OM</button>
+        <button class="icon-btn" id="notif-btn" title="Beeksisa">
+          <span>🔔</span>
+          <span class="dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="view-container">
+      <!-- HOME / DASHBOARD -->
+      <section class="view active" id="view-home">
+        <div class="hero-card card-3d">
+          <div class="hero-content">
+            <span class="badge">Kutaa 9ffaa • 2026</span>
+            <h2>Kolobo Education Hub</h2>
+            <p>Digital School fi Personal Learning Assistant kee guyyaa hundaa.</p>
+            <div class="progress-row">
+              <div class="progress-info">
+                <span>Guddina Qo'annoo Har'aa</span>
+                <strong>68%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 68%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">Tajaajiloota Saffisaa</h3>
+        <div class="quick-grid">
+          <button class="quick-card card-3d" data-target="view-books">
+            <span class="q-icon">📚</span>
+            <span class="q-title">Books Library</span>
+            <span class="q-sub">Kutaa 9–12</span>
+          </button>
+          <button class="quick-card card-3d" data-target="view-ai">
+            <span class="q-icon">🤖</span>
+            <span class="q-title">Kolobo AI</span>
+            <span class="q-sub">Gargaaraa AI</span>
+          </button>
+          <button class="quick-card card-3d" data-target="view-results">
+            <span class="q-icon">📝</span>
+            <span class="q-title">Exams & Quizzes</span>
+            <span class="q-sub">Offline Qormaata</span>
+          </button>
+          <button class="quick-card card-3d" data-target="view-profile">
+            <span class="q-icon">🎯</span>
+            <span class="q-title">Study Planner</span>
+            <span class="q-sub">Karoora Guyyaa</span>
+          </button>
+        </div>
+
+        <h3 class="section-title">Qormaata Dhufan</h3>
+        <div class="list-card glass">
+          <div class="list-item">
+            <div class="item-badge math">M</div>
+            <div class="item-body">
+              <strong>Mathematics — Unit 2</strong>
+              <span>The Number System • Quiz</span>
+            </div>
+            <span class="countdown">Guyyaa 2</span>
+          </div>
+          <div class="list-item">
+            <div class="item-badge bio">B</div>
+            <div class="item-body">
+              <strong>Biology — Chapter 2</strong>
+              <span>Kingdom of Plantae • Review</span>
+            </div>
+            <span class="countdown">Guyyaa 5</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKS LIBRARY -->
+      <section class="view" id="view-books">
+        <div class="page-head">
+          <h2>Books Library</h2>
+          <p>Kitaabota Kutaa 9ffaa (Offline PDF & Notes)</p>
+        </div>
+        <div class="search-box glass">
+          <span>🔍</span>
+          <input type="text" placeholder="Kitaaba ykn boqonnaa barbaadi..." id="book-search" />
+        </div>
+        <div class="subject-grid" id="subject-list">
+          <div class="subject-card card-3d">
+            <span class="s-icon">📐</span>
+            <h4>Mathematics</h4>
+            <p>Grade 9 • Boqonnaa 1–7</p>
+          </div>
+          <div class="subject-card card-3d">
+            <span class="s-icon">🧬</span>
+            <h4>Biology</h4>
+            <p>Grade 9 • Boqonnaa 1–6</p>
+          </div>
+          <div class="subject-card card-3d">
+            <span class="s-icon">⚗️</span>
+            <h4>Chemistry</h4>
+            <p>Grade 9 • Boqonnaa 1–5</p>
+          </div>
+          <div class="subject-card card-3d">
+            <span class="s-icon">⚛️</span>
+            <h4>Physics</h4>
+            <p>Grade 9 • Boqonnaa 1–7</p>
+          </div>
+          <div class="subject-card card-3d">
+            <span class="s-icon">📖</span>
+            <h4>English</h4>
+            <p>Grade 9 • Units 1–10</p>
+          </div>
+          <div class="subject-card card-3d">
+            <span class="s-icon">🌍</span>
+            <h4>Geography</h4>
+            <p>Grade 9 • Units 1–6</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOLOBO AI -->
+      <section class="view" id="view-ai">
+        <div class="page-head">
+          <h2>Kolobo AI</h2>
+          <p>Gaaffii barnootaa Afaan Oromoo fi Englishiin gaafadhu</p>
+        </div>
+        <div class="chat-box glass" id="chat-messages">
+          <div class="msg ai">
+            Akkam Rebira! Ani <strong>Kolobo AI</strong> dha. Herrega, Baayoloojii, Keemistirii ykn gosa barnootaa kamiyyuu irratti na gaafachuu dandeessa.
+          </div>
+        </div>
+        <form class="chat-input-bar glass" id="ai-form">
+          <input type="text" id="ai-input" placeholder="Gaaffii kee asitti barreessi..." autocomplete="off" />
+          <button type="submit" class="send-btn">➤</button>
+        </form>
+      </section>
+
+      <!-- RESULTS & PROGRESS -->
+      <section class="view" id="view-results">
+        <div class="page-head">
+          <h2>Results & Progress</h2>
+          <p>Qabxii qormaataa fi guddina barnoota keetii</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card card-3d">
+            <span class="stat-val">92%</span>
+            <span class="stat-lbl">Giddu-galeessa</span>
+          </div>
+          <div class="stat-card card-3d">
+            <span class="stat-val">14</span>
+            <span class="stat-lbl">Quizzes Xumuraman</span>
+          </div>
+        </div>
+        <div class="list-card glass">
+          <div class="list-item">
+            <div class="item-badge math">M</div>
+            <div class="item-body">
+              <strong>Math — Quiz 1</strong>
+              <span>18 / 20 deebii sirrii</span>
+            </div>
+            <span class="score-pill">90%</span>
+          </div>
+          <div class="list-item">
+            <div class="item-badge bio">B</div>
+            <div class="item-body">
+              <strong>Biology — Plantae</strong>
+              <span>19 / 20 deebii sirrii</span>
+            </div>
+            <span class="score-pill">95%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="view" id="view-profile">
+        <div class="profile-hero card-3d">
+          <div class="avatar-lg">RB</div>
+          <h2>Rebira Birmechu</h2>
+          <p>Mana Barumsaa Special Kolobo • Grade 9</p>
+        </div>
+        <div class="list-card glass">
+          <div class="list-item">
+            <div class="item-body">
+              <strong>Afaan (Language)</strong>
+              <span>Afaan Oromoo / English / አማርኛ</span>
+            </div>
+            <span class="countdown">OM</span>
+          </div>
+          <div class="list-item">
+            <div class="item-body">
+              <strong>Offline Mode</strong>
+              <span>Kitaabota fi qormaata internet malee</span>
+            </div>
+            <span class="score-pill">ON</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav glass">
+      <button class="nav-item active" data-target="view-home">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-target="view-books">
+        <span class="nav-icon">📚</span>
+        <span>Books</span>
+      </button>
+      <button class="nav-item ai-nav" data-target="view-ai">
+        <span class="nav-icon">🤖</span>
+        <span>Kolobo AI</span>
+      </button>
+      <button class="nav-item" data-target="view-results">
+        <span class="nav-icon">📊</span>
+        <span>Results</span>
+      </button>
+      <button class="nav-item" data-target="view-profile">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
